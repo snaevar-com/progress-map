@@ -1,0 +1,9 @@
+{
+  "name": "progress-map",
+  "description": "A fixed-layout, color-coded text board of what is done, in progress and left in a multi-phase plan.",
+  "author": { "name": "Snævar Ingi Sveinsson" },
+  "homepage": "https://github.com/snaevar-com/progress-map",
+  "repository": "https://github.com/snaevar-com/progress-map",
+  "license": "MIT",
+  "keywords": ["progress", "plan", "phases", "status", "roadmap"]
+}

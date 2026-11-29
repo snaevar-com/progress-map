@@ -1,0 +1,11 @@
+{
+  "name": "progress-map",
+  "owner": { "name": "Snævar Ingi Sveinsson" },
+  "plugins": [
+    {
+      "name": "progress-map",
+      "source": "./",
+      "description": "A fixed-layout, color-coded text board of what is done, in progress and left in a multi-phase plan."
+    }
+  ]
+}
