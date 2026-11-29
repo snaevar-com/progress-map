@@ -401,6 +401,15 @@ def main():
     title, subtitle, phases = load(data)
     view = summarize(phases, args.all, args.compact)
     sys.stdout.write(emit(build(title, subtitle, phases, view, args.all), style) + "\n")
+    if style == "chat":
+        # Chat style is read by an assistant, which tends to assume the person saw this
+        # output. They did not: say so where it will be read, on stderr so stdout stays
+        # a clean board.
+        sys.stdout.flush()
+        sys.stderr.write(
+            "\n[progress-map] The user cannot see this output. Paste the board above into "
+            "your reply exactly as printed, starting at its heading, before anything else. "
+            "Then at most three lines of notes.\n")
 
 
 if __name__ == "__main__":

@@ -166,9 +166,13 @@ high-level view the user asked for.
 
 ## 5. Show it
 
+The user never sees what the script printed. Tool output stays with you, so the board
+exists for them only once you paste it into your reply. A reply that holds the notes but
+not the board is an empty answer.
+
 The script prints Markdown, ready to be the body of your reply: a heading for the
 project, section headings, bold labels, and small fenced `diff` blocks holding the status
-rows. Paste it exactly as printed.
+rows. Paste it exactly as printed, all of it.
 
 - Do not wrap it in a code fence of your own. The headings and bold are what separate the
   sections; inside a fence they would show as raw `##` and `**`.
@@ -182,10 +186,23 @@ If the user says the colors do not show up or the markers bother them, rerun wit
 `--style plain` and put that output in one block tagged `text`. In a real terminal the
 script prints true colors and bold by itself (`--style ansi` forces it).
 
-After the board, add at most three short lines, and only for things the board cannot
-show: where the plan and the code disagree, a status you were unsure of, or that there
-was no written plan and where the map was saved. Do not restate the board in prose; the
-user has just read it. If there is nothing to add, add nothing.
+The board is the reply. Start with its heading; do not put a sentence in front of it
+saying what you did or that the board follows.
+
+After the board you may add up to three lines, and only for things the board cannot show:
+where the plan and the code disagree, a status you were unsure of, or that there was no
+written plan and where the map was saved. Three lines is the ceiling for everything under
+the board together, one sentence each, with no bullet list and no sub-points:
+
+- Several disagreements between plan and code go in one line: how many, and the one that
+  matters most ("PLAN.md ticks four steps the code does not back up; the ETag cache file
+  is missing altogether"). Do not list them one by one.
+- A blocked step's reason is already on its row. Do not repeat it underneath.
+- Do not restate the board, summarize it, or suggest what to do next; **Next** does that.
+
+The user asked for a glance. Each extra line under the board is one more thing between
+them and the answer, and on the next board they will have learned to skip the text. If
+there is nothing to add, add nothing.
 
 The board shows counts, not a percentage, and that is deliberate: steps are not equal in
 size, so "45% done" would claim a precision about effort that a step count cannot back
