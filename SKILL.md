@@ -47,9 +47,10 @@ Much real work has no plan file: a ticket, a few sessions, some PRs. The board s
 to look the same next week as it does today, and phases re-invented from memory each time
 will not. So the first board becomes the plan of record.
 
-1. Look in `~/.claude/progress-map/` for a saved map of this work. Files are named after
-   the ticket key or project: `proj-123.json`, `invoice-sync.json`. If one is there, it
-   is the plan. Keep its phases and steps, their names and their order; update statuses.
+1. Look in `~/.progress-map/` for a saved map of this work, using your file
+   tools. Files are named after the ticket key or project: `proj-123.json`,
+   `invoice-sync.json`. If one is there and its subtitle says `source: saved map` or
+   `source: inferred`, it is the plan. Keep its phases and steps, their names and their order; update statuses.
    Add a step only for work that has really appeared since, mark dropped work `skipped`
    instead of deleting it, and say under the board what you added. Set the subtitle to
    `source: saved map`.
@@ -60,10 +61,9 @@ will not. So the first board becomes the plan of record.
    - Steps are concrete things that are either true or not ("Manifests merged", "Health
      check green"), including the ones still ahead and the ones waiting on other people.
    - Leave out anything you would be guessing at. A shorter honest map beats a padded one.
-3. Save the JSON to `~/.claude/progress-map/<slug>.json` (create the folder if needed)
-   and render from that file. Save again whenever statuses change. Tell the user in one
-   line under the board that there was no written plan and where the map was saved, so
-   they know the phases are your reading and can correct them once.
+3. Save it as described in step 3 below; from then on that file is the plan of record.
+   Tell the user in one line under the board that there was no written plan and where the
+   map was saved, so they know the phases are your reading and can correct them once.
 
 If the user would rather keep the map in the repo or the ticket, put it where they say.
 
@@ -92,6 +92,18 @@ with the code and say so under the board (not in a `note`). If you cannot tell, 
 caveat is worth more than a tidy one that is wrong.
 
 ## 3. Write the plan as JSON
+
+Write the plan to `~/.progress-map/<slug>.json` with your file-writing tool,
+replacing the file if it is there. The slug is the ticket key or project name in
+lowercase (`proj-123`, `invoice-sync`). Do this every time, also when a written plan
+exists: the written plan stays the source of the phases and steps, and this file is just
+the latest reading of it.
+
+Always go through the file, and keep it in that folder. Passing the JSON to the script
+inline, in a heredoc or a quoted argument, puts braces and quotes into a shell command,
+which Claude Code's command safety check stops and no allow rule can wave through. And
+anything under `~/.claude/` counts as a sensitive location, where every write is
+questioned; `~/.progress-map/` is an ordinary folder the user can allow once.
 
 ```json
 {
@@ -133,12 +145,10 @@ caveat is worth more than a tidy one that is wrong.
 
 ## 4. Render it
 
-Run the bundled script from wherever you are, with the JSON on stdin or as a file path.
+Run the bundled script on the file you just wrote, from wherever you are:
 
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/render.py" <<'JSON'
-{ ...the plan... }
-JSON
+python3 "${CLAUDE_SKILL_DIR}/scripts/render.py" ~/.progress-map/<slug>.json
 ```
 
 The script is `scripts/render.py` next to this file. If the path above did not come

@@ -66,6 +66,10 @@ git clone https://github.com/snaevar-com/progress-map.git ~/.claude/skills/progr
 
 The only requirement is `python3` (3.9 or newer). There is nothing else to set up.
 
+The first time it runs, Claude Code asks permission for two things: running the bundled
+`render.py` with `python3`, and writing the plan it read to `~/.progress-map/`. Allow
+both once and later boards appear without prompts.
+
 ## Use
 
 In any project, ask in your own words:
@@ -91,7 +95,7 @@ and list every step, or "just the phases" for the shortest view.
 
 A lot of real work has no plan file, only a ticket, a few sessions and some pull
 requests. The skill then builds the phases from what exists, marks the board
-`source: inferred`, and saves them to `~/.claude/progress-map/<name>.json`. Later boards
+`source: inferred`, and saves them to `~/.progress-map/<name>.json`. Later boards
 reuse that saved map and only update the statuses, so the phases stay the same from one
 session to the next.
 
@@ -161,7 +165,7 @@ git -C ~/.claude/skills/progress-map pull
 ```
 
 To remove it, delete `~/.claude/skills/progress-map`. Saved maps live in
-`~/.claude/progress-map/` and can be deleted at any time.
+`~/.progress-map/` and can be deleted at any time.
 
 ## License
 
